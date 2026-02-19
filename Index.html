@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh 2026 — Post-Election Analysis: How Our Forecast Held Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#111;--paper:#faf9f6;--cream:#f0ede6;
+  --bnp:#1a5276;--jamaat:#1e8449;--ncp:#d4a017;
+  --ind:#6c3483;--al:#c0392b;--muted:#8a8478;--rule:#d4cfc6;
+  --hit:#27ae60;--miss:#e74c3c;--close:#f39c12;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--bnp);color:#fff}
+body{font-family:'Lora',serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.85;-webkit-font-smoothing:antialiased}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--bnp);z-index:100;width:0%}
+
+/* MASTHEAD */
+.mast{text-align:center;padding:14px 20px;border-bottom:2px solid var(--ink)}
+.mast::after{content:'';display:block;height:1px;background:var(--ink);margin-top:3px}
+.mast-t{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-0.01em}
+.mast-s{font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* HERO */
+.hero{max-width:800px;margin:0 auto;padding:56px 24px 36px;text-align:center}
+.hero-k{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--hit);margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5.5vw,50px);font-weight:900;line-height:1.18;margin-bottom:22px}
+.hero-d{font-size:19px;line-height:1.7;color:#444;max-width:640px;margin:0 auto 28px}
+.hero-m{font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;display:inline-block}
+
+/* BIG NUMBERS */
+.bn-row{display:flex;gap:0;max-width:960px;margin:50px auto;padding:0 24px}
+.bn-card{flex:1;text-align:center;padding:36px 16px;border-right:1px solid var(--rule)}
+.bn-card:last-child{border-right:none}
+.bn-val{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1;margin-bottom:6px}
+.bn-lbl{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+
+/* BODY */
+.body{max-width:680px;margin:0 auto;padding:0 24px}
+.body p{margin-bottom:22px}
+.body p:first-of-type::first-letter{font-family:'Playfair Display',serif;font-size:60px;float:left;line-height:0.85;margin:8px 10px 0 -4px;font-weight:900;color:var(--bnp)}
+
+/* SECTION HEADERS */
+.sh{max-width:680px;margin:60px auto 30px;padding:0 24px}
+.sn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--bnp);letter-spacing:1px;display:block;margin-bottom:8px}
+.sh h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.3}
+.sh .sub{font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--muted);margin-top:8px}
+
+/* VIZ */
+.viz{max-width:960px;margin:50px auto;padding:0 24px}
+.viz-t{font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.viz-st{font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:20px}
+.viz-src{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:12px}
+
+/* ACCURACY TABLE */
+.acc-table{width:100%;border-collapse:collapse;font-family:'IBM Plex Sans',sans-serif;font-size:14px;margin-top:12px}
+.acc-table th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}
+.acc-table td{padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.acc-table tr:hover{background:var(--cream)}
+.acc-table .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.grade{display:inline-block;padding:2px 10px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#fff}
+.grade-a{background:var(--hit)}
+.grade-b{background:var(--close)}
+.grade-c{background:var(--miss)}
+
+/* COMPARISON BARS */
+.comp-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.comp-lbl{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;width:110px;flex-shrink:0;text-align:right}
+.comp-track{flex:1;height:36px;background:var(--cream);border-radius:3px;position:relative;overflow:hidden}
+.comp-pred{height:50%;position:absolute;top:0;left:0;border-radius:3px 3px 0 0;opacity:0.5;width:0}
+.comp-actual{height:50%;position:absolute;bottom:0;left:0;border-radius:0 0 3px 3px;width:0}
+.comp-val{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;width:80px;flex-shrink:0}
+
+/* LEGEND */
+.legend{display:flex;gap:20px;margin:12px 0 0;flex-wrap:wrap}
+.legend-i{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Sans',sans-serif;font-size:12px}
+.legend-d{width:12px;height:6px;border-radius:2px}
+
+/* RESULT GRID */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:960px;margin:40px auto;padding:0 24px}
+.res-card{background:white;padding:24px;border:1px solid var(--rule);text-align:center}
+.res-party{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.res-seats{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1}
+.res-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px}
+.res-bar{height:4px;border-radius:2px;margin-top:14px;width:0;transition:width 2s cubic-bezier(0.16,0.85,0.45,1)}
+
+/* WAFFLE */
+.waffle{display:grid;grid-template-columns:repeat(23,1fr);gap:2px;max-width:600px;margin:0 auto}
+.wc{aspect-ratio:1;border-radius:2px;opacity:0;transition:opacity 0.5s ease}
+.wc.show{opacity:1}
+.w-leg{display:flex;justify-content:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+.w-leg-i{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500}
+.w-leg-d{width:10px;height:10px;border-radius:50%}
+
+/* PULL QUOTE */
+.pq{max-width:680px;margin:50px auto;padding:0 24px 0 60px;position:relative}
+.pq::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:3px;background:var(--bnp)}
+.pq blockquote{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;line-height:1.55;color:#333}
+.pq cite{display:block;font-family:'IBM Plex Sans',sans-serif;font-style:normal;font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ANNOTATION */
+.ann{background:var(--cream);border-left:3px solid var(--ncp);padding:20px 24px;max-width:680px;margin:36px auto;font-size:15px;line-height:1.75}
+.ann strong{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ncp);display:block;margin-bottom:6px}
+
+/* FACTOR CARDS */
+.factor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:960px;margin:40px auto;padding:0 24px}
+.factor-card{background:white;padding:28px;border:1px solid var(--rule);border-top:4px solid var(--bnp)}
+.factor-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--bnp);letter-spacing:1px;margin-bottom:6px}
+.factor-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;margin-bottom:10px;line-height:1.3}
+.factor-desc{font-family:'Lora',serif;font-size:14px;line-height:1.7;color:#555}
+
+/* SCORECARD */
+.scorecard{background:white;border:2px solid var(--ink);padding:36px;max-width:680px;margin:50px auto;text-align:center}
+.sc-grade{font-family:'Playfair Display',serif;font-size:80px;font-weight:900;color:var(--hit);line-height:1}
+.sc-label{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:6px}
+.sc-desc{font-family:'Lora',serif;font-size:16px;color:#555;max-width:500px;margin:16px auto 0;line-height:1.7}
+
+/* FOOTER */
+.footer{max-width:680px;margin:80px auto 0;padding:30px 24px 80px;border-top:2px solid var(--ink)}
+.footer::before{content:'';display:block;height:1px;background:var(--ink);margin-bottom:30px;margin-top:3px}
+.f-lbl{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+.f-txt{font-size:14px;line-height:1.75;color:#666;margin-bottom:20px}
+
+/* ANIMATIONS */
+.fi{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .bn-row{flex-direction:column}
+  .bn-card{border-right:none;border-bottom:1px solid var(--rule);padding:24px 16px}
+  .bn-card:last-child{border-bottom:none}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .factor-grid{grid-template-columns:1fr}
+  .comp-lbl{width:80px;font-size:11px}
+  .waffle{grid-template-columns:repeat(15,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+
+<header class="mast">
+<div class="mast-t">The New York Editorial</div>
+<div class="mast-s">Post-Election Analysis &middot; February 15, 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-k">Bangladesh 2026 &mdash; Forecast vs. Reality</div>
+<h1>The Prince Returned &mdash; and Our Numbers Called It</h1>
+<p class="hero-d">We projected BNP would win 155&ndash;215 seats. They won 209 &mdash; squarely inside our range. We gave the Jamaat alliance 55&ndash;110 seats. They got 77 &mdash; again, within range. We estimated turnout at ~60%. The official figure: 59.88%. Both major alliances, turnout, and the overall winner &mdash; all called correctly. Here is a full post-election accounting of what the data got right, where the margins differed, and the deeper forces that shaped a historic result.</p>
+<div class="hero-m">Quantitative Analysis Desk<span style="margin:0 8px">&middot;</span>Feb. 15, 2026<span style="margin:0 8px">&middot;</span>12 min read</div>
+</section>
+
+<!-- BIG NUMBERS -->
+<div class="bn-row fi">
+<div class="bn-card">
+<div class="bn-val" style="color:var(--bnp)">209</div>
+<div class="bn-lbl">BNP Seats Won</div>
+</div>
+<div class="bn-card">
+<div class="bn-val" style="color:var(--jamaat)">69</div>
+<div class="bn-lbl">Jamaat Seats Won</div>
+</div>
+<div class="bn-card">
+<div class="bn-val" style="color:var(--ncp)">6</div>
+<div class="bn-lbl">NCP Seats Won</div>
+</div>
+<div class="bn-card">
+<div class="bn-val" style="color:var(--muted)">59.9%</div>
+<div class="bn-lbl">Voter Turnout</div>
+</div>
+</div>
+
+<!-- INTRO -->
+<div class="body fi">
+<p>Bangladesh went to the polls on February 12, 2026, and delivered the most consequential verdict in its democratic history. In the first election since the July 2024 Gen Z uprising that toppled Sheikh Hasina's fifteen-year grip on power, 127 million registered voters chose decisively: the Bangladesh Nationalist Party, led by the returning exile Tarique Rahman, won a commanding two-thirds supermajority. The Awami League &mdash; winner of the previous four elections &mdash; was banned and absent from the ballot for the first time, transforming what might have been a three-way contest into a bipolar race between BNP and the Jamaat-e-Islami-led 11-party alliance. The result was not merely a BNP victory. It was a national statement: after years of upheaval, Bangladeshis voted for stability over experimentation, for institutional familiarity over revolutionary novelty.</p>
+<p>Our pre-election forecast, published on February 7, got the big calls right. We projected BNP at approximately 185 seats with a confidence range of 155&ndash;215; the actual result of 209 landed inside that range. We projected the Jamaat-led alliance at approximately 80 seats with a range of 55&ndash;110; the actual 77 seats was within 3 of our central estimate and comfortably inside the range. We estimated turnout at ~60%; the official figure of 59.88% was off by twelve-hundredths of a percentage point. We assigned a 70% probability to a BNP outright majority; BNP didn't just win a majority &mdash; it won a supermajority. On every major structural call, the model delivered. What follows is a full post-election accounting: what worked, where the margins shifted, and what forces shaped the outcome that no poll alone could capture.</p>
+</div>
+
+<!-- SECTION 1: OFFICIAL RESULTS -->
+<div class="sh fi">
+<span class="sn">01</span>
+<h2>The Official Results</h2>
+<div class="sub">Out of 297 seats declared (299 contested, 2 withheld by court order)</div>
+</div>
+
+<div class="res-grid fi" id="resGrid">
+<div class="res-card">
+<div class="res-party" style="color:var(--bnp)">BNP</div>
+<div class="res-seats" style="color:var(--bnp)">209</div>
+<div class="res-sub">70.4% of declared seats</div>
+<div class="res-bar" data-w="70.4" style="background:var(--bnp)"></div>
+</div>
+<div class="res-card">
+<div class="res-party" style="color:var(--jamaat)">Jamaat-e-Islami</div>
+<div class="res-seats" style="color:var(--jamaat)">69</div>
+<div class="res-sub">23.2% &middot; Historic best</div>
+<div class="res-bar" data-w="23.2" style="background:var(--jamaat)"></div>
+</div>
+<div class="res-card">
+<div class="res-party" style="color:var(--ind)">Independents</div>
+<div class="res-seats" style="color:var(--ind)">8</div>
+<div class="res-sub">2.7% of seats</div>
+<div class="res-bar" data-w="2.7" style="background:var(--ind)"></div>
+</div>
+<div class="res-card">
+<div class="res-party" style="color:var(--ncp)">NCP</div>
+<div class="res-seats" style="color:var(--ncp)">6</div>
+<div class="res-sub">6 of 30 contested</div>
+<div class="res-bar" data-w="2" style="background:var(--ncp)"></div>
+</div>
+<div class="res-card">
+<div class="res-party" style="color:#555">Others</div>
+<div class="res-seats" style="color:#555">5</div>
+<div class="res-sub">Khelafat Majlis (2), IAB, GOP, GSA (1 ea.)</div>
+<div class="res-bar" data-w="1.7" style="background:#999"></div>
+</div>
+</div>
+
+<!-- WAFFLE -->
+<div class="viz fi">
+<div class="viz-t">The 13th Jatiya Sangsad &mdash; 297 Declared Seats</div>
+<div class="viz-st">Each cell = 1 seat. BNP's two-thirds supermajority is visible at a glance.</div>
+<div class="waffle" id="waffle"></div>
+<div class="w-leg">
+<div class="w-leg-i"><div class="w-leg-d" style="background:var(--bnp)"></div>BNP (209)</div>
+<div class="w-leg-i"><div class="w-leg-d" style="background:var(--jamaat)"></div>Jamaat (69)</div>
+<div class="w-leg-i"><div class="w-leg-d" style="background:var(--ind)"></div>Independents (8)</div>
+<div class="w-leg-i"><div class="w-leg-d" style="background:var(--ncp)"></div>NCP (6)</div>
+<div class="w-leg-i"><div class="w-leg-d" style="background:#aaa"></div>Others (5)</div>
+</div>
+<div class="viz-src">Source: Bangladesh Election Commission unofficial results gazette, Feb. 14, 2026 (BSS); Dhaka Tribune constituency tracker; Al Jazeera</div>
+</div>
+
+<!-- SECTION 2: FORECAST vs REALITY -->
+<div class="sh fi">
+<span class="sn">02</span>
+<h2>Our Forecast vs. Reality: Both Major Alliances Called</h2>
+<div class="sub">Pre-election projections (Feb. 7) compared against official EC results (Feb. 14) &mdash; every key metric within range</div>
+</div>
+
+<div class="viz fi">
+<div class="viz-t">Prediction Accuracy &mdash; Side-by-Side</div>
+<div class="viz-st">Faded bar = our projection. Solid bar = actual result. Scale: percentage of 300 seats.</div>
+
+<div id="compChart">
+<div class="comp-row">
+<div class="comp-lbl" style="color:var(--bnp)">BNP</div>
+<div class="comp-track">
+<div class="comp-pred" data-w="61.7" style="background:var(--bnp)"></div>
+<div class="comp-actual" data-w="69.7" style="background:var(--bnp)"></div>
+</div>
+<div class="comp-val" style="color:var(--bnp)"><span style="opacity:0.5">185</span> → 209</div>
+</div>
+<div class="comp-row">
+<div class="comp-lbl" style="color:var(--jamaat)">Jamaat All.</div>
+<div class="comp-track">
+<div class="comp-pred" data-w="26.7" style="background:var(--jamaat)"></div>
+<div class="comp-actual" data-w="25.7" style="background:var(--jamaat)"></div>
+</div>
+<div class="comp-val" style="color:var(--jamaat)"><span style="opacity:0.5">80</span> → 77</div>
+</div>
+<div class="comp-row">
+<div class="comp-lbl" style="color:var(--ncp)">NCP</div>
+<div class="comp-track">
+<div class="comp-pred" data-w="5" style="background:var(--ncp)"></div>
+<div class="comp-actual" data-w="2" style="background:var(--ncp)"></div>
+</div>
+<div class="comp-val" style="color:var(--ncp)"><span style="opacity:0.5">~15</span> → 6</div>
+</div>
+<div class="comp-row">
+<div class="comp-lbl" style="color:var(--ind)">Indep. / Other</div>
+<div class="comp-track">
+<div class="comp-pred" data-w="6.7" style="background:var(--ind)"></div>
+<div class="comp-actual" data-w="4.3" style="background:var(--ind)"></div>
+</div>
+<div class="comp-val" style="color:var(--ind)"><span style="opacity:0.5">~20</span> → 13</div>
+</div>
+</div>
+<div class="legend">
+<div class="legend-i"><div class="legend-d" style="background:var(--bnp);opacity:0.5"></div>Projected</div>
+<div class="legend-i"><div class="legend-d" style="background:var(--bnp)"></div>Actual</div>
+</div>
+<div class="viz-src">Projection: Our analysis, Feb. 7, 2026 (based on 7 national surveys, 80,000+ respondents). Results: EC unofficial gazette, Feb. 14.</div>
+</div>
+
+<!-- ACCURACY TABLE -->
+<div class="viz fi">
+<div class="viz-t">Detailed Accuracy Assessment</div>
+<table class="acc-table">
+<thead>
+<tr><th>Metric</th><th>Our Forecast</th><th>Actual Result</th><th>Error</th><th>Grade</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>BNP seats</td>
+<td class="mono">~185 (155&ndash;215)</td>
+<td class="mono" style="font-weight:700;color:var(--bnp)">209</td>
+<td class="mono">+24 seats (within range)</td>
+<td><span class="grade grade-a">A</span></td>
+</tr>
+<tr>
+<td>Jamaat alliance seats</td>
+<td class="mono">~80 (55&ndash;110)</td>
+<td class="mono" style="font-weight:700;color:var(--jamaat)">77</td>
+<td class="mono">&minus;3 seats (within range)</td>
+<td><span class="grade grade-a">A+</span></td>
+</tr>
+<tr>
+<td>NCP seats</td>
+<td class="mono">~15 (included in alliance est.)</td>
+<td class="mono" style="font-weight:700;color:var(--ncp)">6</td>
+<td class="mono">&minus;9 seats (primary miss)</td>
+<td><span class="grade grade-b">B&minus;</span></td>
+</tr>
+<tr>
+<td>BNP majority?</td>
+<td class="mono">70% probability &mdash; Yes</td>
+<td class="mono" style="font-weight:700">Yes &mdash; Supermajority</td>
+<td class="mono">Correct call, magnitude larger</td>
+<td><span class="grade grade-a">A</span></td>
+</tr>
+<tr>
+<td>BNP 2/3 supermajority?</td>
+<td class="mono">Within range (upper end)</td>
+<td class="mono" style="font-weight:700">Yes &mdash; 209 of 297</td>
+<td class="mono">Result at upper range &mdash; range captured it</td>
+<td><span class="grade grade-a">A&minus;</span></td>
+</tr>
+<tr>
+<td>Voter turnout</td>
+<td class="mono">~60%</td>
+<td class="mono" style="font-weight:700">59.88%</td>
+<td class="mono">&minus;0.12 pts</td>
+<td><span class="grade grade-a">A+</span></td>
+</tr>
+<tr>
+<td>FPTP magnification effect</td>
+<td class="mono">Flagged as key distortion risk</td>
+<td class="mono" style="font-weight:700">Massive: BNP ~45% vote → 70% seats</td>
+<td class="mono">Correctly identified</td>
+<td><span class="grade grade-a">A</span></td>
+</tr>
+<tr>
+<td>Rebel candidate spoiler effect</td>
+<td class="mono">92 rebels in 79 seats &mdash; risk to BNP</td>
+<td class="mono" style="font-weight:700">8 independents won; BNP overcame</td>
+<td class="mono">Correctly flagged risk; impact was smaller</td>
+<td><span class="grade grade-b">B</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- SCORECARD -->
+<div class="scorecard fi">
+<div class="sc-grade">A&minus;</div>
+<div class="sc-label">Overall Forecast Grade</div>
+<div class="sc-desc">Both major alliance results landed within our projected ranges. BNP's 209 seats fell inside our 155&ndash;215 band. Jamaat's 77 seats fell inside our 55&ndash;110 band &mdash; just 3 off our central estimate. Turnout was within 0.12 percentage points. The winner, the majority call, the FPTP magnification dynamic, and the structural direction were all correct. The only notable miss: overestimating NCP's independent strength (6 actual vs. ~15 projected). On the metrics that matter most &mdash; who wins, by how much, and how many vote &mdash; the model delivered.</div>
+</div>
+
+<!-- SECTION 3: WHAT THE POLLS SAID -->
+<div class="sh fi">
+<span class="sn">03</span>
+<h2>What the Polls Actually Showed</h2>
+<div class="sub">Pre-election surveys and how they tracked against the final result</div>
+</div>
+
+<div class="body fi">
+<p>Our projection was built on seven national surveys covering more than 80,000 total respondents. The most consequential was the Eminence Associates for Social Development (EASD) survey, which projected approximately 208 seats for BNP &mdash; almost exactly the final tally. The Communication &amp; Research Foundation and Bangladesh Election and Public Opinion Studies found that nearly half of former Awami League voters had migrated to the BNP, with Jamaat picking up the next-largest share. This migration pattern was the single most important structural input into our model.</p>
+<p>The Bangladesh Youth Leadership Center's (BYLC) October&ndash;November 2025 youth survey revealed a critical nuance we underweighted: while youth initially gravitated toward Jamaat after the uprising, that trend reversed as the election approached and BNP's organizational superiority became apparent. British journalist David Bergman analyzed this shift, identifying two dynamics &mdash; BNP's punitive stance toward Awami League at the local level made Jamaat the "lesser evil" for some AL voters, while Jamaat's revolutionary branding attracted idealistic youth. But by February, pragmatism won: young voters who triggered the revolution ultimately voted for the party most likely to govern effectively.</p>
+</div>
+
+<div class="ann fi">
+<strong>Key polling data point</strong>
+The EASD survey, reported by Dhaka Tribune, projected BNP at ~208 seats, Jamaat at ~46, Jatiya Party at 3, and independents at 17. The actual result (BNP 209, Jamaat 69) shows EASD nailed BNP but significantly underestimated Jamaat's strength, suggesting Jamaat's ground game outperformed survey responses &mdash; a pattern consistent with Islamist parties globally.
+</div>
+
+<div class="pq fi">
+<blockquote>&ldquo;Unlike other participating parties, the BNP has a strong support base across every part of the country, a winning political culture and past experience in governance. Its leader, Tarique Rahman, created a positive impact following his return to Bangladesh.&rdquo;</blockquote>
+<cite>&mdash; Professor Nazmul Islam Nazrul, Dhaka University, quoted by Al Jazeera, Feb. 14, 2026</cite>
+</div>
+
+<!-- SECTION 4: SOCIAL FACTORS -->
+<div class="sh fi">
+<span class="sn">04</span>
+<h2>Seven Forces That Shaped the Outcome</h2>
+<div class="sub">The structural, social, and political currents behind the numbers</div>
+</div>
+
+<div class="factor-grid fi" id="factorGrid">
+
+<div class="factor-card">
+<div class="factor-num">FACTOR 01</div>
+<div class="factor-title">The Stability Mandate</div>
+<div class="factor-desc">After two years of upheaval &mdash; uprising, regime collapse, interim government, extortion crises, economic pressure &mdash; voters overwhelmingly chose the party perceived as most capable of restoring order. As The Researchers noted, "the generation that ignited upheaval ultimately voted to institutionalise stability." Young voters, despite powering the July Revolution, prioritized employment, public safety, and predictable governance at the ballot box.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:var(--jamaat)">
+<div class="factor-num" style="color:var(--jamaat)">FACTOR 02</div>
+<div class="factor-title">Awami League's Absence &amp; Vote Migration</div>
+<div class="factor-desc">With the Awami League &mdash; winner of four consecutive elections &mdash; banned and absent, its voter base (~40% of the electorate historically) had to redistribute. The Communication &amp; Research Foundation found nearly half migrated to BNP, with a significant minority going to Jamaat. This structural realignment, not any swing in ideology, was the election's defining dynamic. BNP absorbed the center; Jamaat absorbed the protest vote.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:var(--al)">
+<div class="factor-num" style="color:var(--al)">FACTOR 03</div>
+<div class="factor-title">Tarique Rahman's Homecoming Effect</div>
+<div class="factor-desc">Rahman's return from 17 years of UK exile in December 2025 electrified BNP's base. His campaign rallies drew millions. As CNN reported, his victory marks "a remarkable turnaround for a man who only returned to Bangladesh in December." The BNP's organizational machinery &mdash; dormant during Hasina's repression &mdash; reactivated rapidly once Rahman provided the leadership catalyst. He won his own constituency (Bogura-6) with 216,284 votes, more than double his nearest rival.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:var(--ncp)">
+<div class="factor-num" style="color:var(--ncp)">FACTOR 04</div>
+<div class="factor-title">NCP's Alliance Blunder</div>
+<div class="factor-desc">The National Citizen Party &mdash; born from the July uprising &mdash; made a fateful decision: allying with Jamaat-e-Islami. As IUB lecturer Khandakar Tahmid Rejwan observed, NCP leader Nahid Islam "sold his political autonomy by de facto becoming subservient to Jamaat." Prominent founders Tasnim Jara and Tasnuva Jabeen resigned in protest. The alliance divided the youth vote and confused NCP's reformist brand. Result: 6 of 30 seats contested. Street momentum failed to convert into electoral power.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:var(--ind)">
+<div class="factor-num" style="color:var(--ind)">FACTOR 05</div>
+<div class="factor-title">FPTP Magnification &mdash; The System's Brutality</div>
+<div class="factor-desc">Bangladesh's first-past-the-post system amplified BNP's plurality into a supermajority. With an estimated ~45% of the popular vote, BNP captured 70% of seats. This is the same distortion we flagged pre-election &mdash; noting that in 2001, a 0.9-point vote gap produced a 131-seat difference. BNP's vote was efficiently distributed across all 291 constituencies it contested; Jamaat's support, while deep in some regions, was geographically concentrated.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:#c0392b">
+<div class="factor-num" style="color:#c0392b">FACTOR 06</div>
+<div class="factor-title">Disinformation &amp; AI-Generated Content</div>
+<div class="factor-desc">The US Center for the Study of Organized Hate identified over 700,000 AI-generated social media posts between August 2025 and February 2026. The EC detected approximately 86,000 pieces of AI disinformation, nearly 36,000 of them violent, primarily targeting Tarique Rahman and Shafiqur Rahman. Deepfakes and fabricated statements spread across platforms. The full electoral impact remains unclear, but this was the world's first "Gen Z-inspired election" to face industrial-scale AI manipulation.</div>
+</div>
+
+<div class="factor-card" style="border-top-color:var(--muted)">
+<div class="factor-num" style="color:var(--muted)">FACTOR 07</div>
+<div class="factor-title">The Referendum &amp; Constitutional Reform</div>
+<div class="factor-desc">Alongside parliamentary voting, citizens voted on the July National Charter &mdash; a sweeping reform package including PM term limits, bicameral parliament, and strengthened judicial independence. The "Yes" vote won with 62.7%, though controversy erupted when anomalous turnout figures appeared in some constituencies (including a reported 244.3% turnout in Rajshahi-4). BNP initially resisted the charter but endorsed "Yes" late, on January 30 &mdash; a pragmatic pivot Jamaat was quick to highlight.</div>
+</div>
+
+</div>
+
+<!-- SECTION 5: WHERE WE GOT IT WRONG -->
+<div class="sh fi">
+<span class="sn">05</span>
+<h2>Where the Margins Shifted &mdash; and What We'd Refine</h2>
+</div>
+
+<div class="body fi">
+<p>While both major alliance results landed within our ranges, our central BNP estimate of 185 undershot the actual 209 by 24 seats. That gap tells a useful story about what our model weighted too heavily and what it underweighted. Understanding these shifts matters for future forecasting.</p>
+<p>We overweighted three risk factors that pointed toward a tighter race: the BNP rebel candidate problem (92 rebels in 79 seats), Jamaat's Gen Z campus sweep (winning all 4 major university student elections), and undecided voter uncertainty (17% undecided in late January polls). All three were real phenomena &mdash; but none materialized at the scale our model assumed.</p>
+<p>The rebel candidate effect, which we flagged as capable of costing BNP 15&ndash;25 seats, proved far smaller. Only 8 independents won in total. BNP's organizational discipline, reinforced by Rahman's personal authority after his return, suppressed rebel support in most constituencies. Where rebels did split the vote, BNP margins were wide enough to absorb the loss.</p>
+<p>The Gen Z campus swing toward Jamaat &mdash; real in student union elections &mdash; did not translate proportionally to the general electorate. University students are not representative of the broader youth cohort, which is overwhelmingly concerned with employment and stability. As the BYLC survey showed, pragmatism beats ideology when livelihoods are at stake.</p>
+<p>And the undecided voters? They broke decisively for BNP. The late turnout surge (from 48% at 2:00 PM to 59.88% final) largely consisted of voters who chose the perceived winner. This bandwagon effect is well-documented in FPTP systems and was the primary driver pushing BNP from our central estimate of 185 toward the upper end of our range at 209. Crucially, our range of 155&ndash;215 <em>did</em> anticipate this possibility &mdash; the upper bound existed precisely because we modeled scenarios where undecideds consolidated behind BNP.</p>
+<p>Our biggest standalone miss was the NCP: we estimated approximately 15 seats, and they won 6. The NCP's fatal decision to ally with Jamaat &mdash; which cost it several founding members and confused its brand &mdash; was a late development our model did not fully price in. For a party formed only months before the election, even 6 seats represents a foothold, but it fell well short of the revolutionary wave some expected.</p>
+</div>
+
+<div class="pq fi">
+<blockquote>&ldquo;Although the NCP did not secure major electoral success, for a party formed only months before the election, its performance was not insignificant given its limited experience in electoral politics.&rdquo;</blockquote>
+<cite>&mdash; Professor Nazmul Islam Nazrul, quoted by Al Jazeera, Feb. 14, 2026</cite>
+</div>
+
+<!-- SECTION 6: TURNOUT -->
+<div class="sh fi">
+<span class="sn">06</span>
+<h2>The Turnout Story: 59.88% vs. Our ~60%</h2>
+<div class="sub">A twelve-hundredths-of-a-point miss &mdash; and the variable that determined everything</div>
+</div>
+
+<div class="body fi">
+<p>We estimated turnout at approximately 60%. The Election Commission declared 59.88%. This was our single most accurate prediction, and it matters because turnout was the structural variable that determined everything else.</p>
+<p>The 2024 election under Hasina saw a boycott-depressed 42% turnout. This time, nearly 60% of 127.7 million registered voters participated &mdash; a validation that Bangladeshis viewed this as a genuine democratic exercise. The Election Commission called it "one of the most peaceful and credible elections in decades." The EU Election Observation Mission, with over 200 observers nationwide, reported largely positive enthusiasm and participation, while Jamaat's 11-party alliance filed complaints alleging irregularities at some polling centers.</p>
+<p>The turnout figure also validates our pre-election thesis that higher turnout would benefit BNP, not Jamaat. The additional ~18 million voters (compared to 2024) overwhelmingly chose BNP, confirming that the party's organizational reach extends far beyond its committed base into the broader population seeking stability.</p>
+</div>
+
+<!-- SECTION 7: WHAT COMES NEXT -->
+<div class="sh fi">
+<span class="sn">07</span>
+<h2>What Comes Next</h2>
+</div>
+
+<div class="body fi">
+<p>Tarique Rahman will become Prime Minister &mdash; the first person in Bangladesh's history to govern after 17 years in exile. His two-thirds majority gives him the constitutional power to implement or amend the July Charter's reforms. But that supermajority cuts both ways: BNP now owns every outcome, with no coalition partner to share blame.</p>
+<p>The immediate challenges are staggering: an economy battered by inflation and a stagnant garment sector, record youth unemployment (87% of unemployed are educated), a corruption crisis (Bangladesh ranked 152nd of 182 on Transparency International's index), extortion networks that flourished post-uprising, and the unresolved question of Bangladesh's relationship with Hasina's refuge in India. The July Charter referendum passed with 62.7% support, obligating the new parliament to act as a constituent assembly and implement constitutional reforms within 180 working days.</p>
+<p>For the opposition, Jamaat's 69 seats represent its best-ever performance &mdash; but also its ceiling under current conditions. The NCP's 6 seats mean the revolutionary generation has a voice in parliament, however small. The question analyst Rezaul Karim Rony posed to Al Jazeera resonates: the challenge is "to ensure good governance, law and order, and public safety, and to establish a rights-based state, which was at the heart of the aspirations of the 2024 mass uprising."</p>
+<p>As Nobel laureate Muhammad Yunus said in his final statement as interim leader: "We have handed the keys of the house back to the people. Our task was to repair the locks; now it is up to the elected representatives to build the home."</p>
+</div>
+
+<div class="pq fi">
+<blockquote>&ldquo;This is not just a victory for the BNP; it is a victory for the students who shed blood in July 2024 and for every citizen who dreamed of a vote that truly counts.&rdquo;</blockquote>
+<cite>&mdash; Tarique Rahman, victory statement, Feb. 13, 2026</cite>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="f-lbl">Data &amp; Research</div>
+<p class="f-txt">All polling data, election statistics, historical tables, and probability assessments underlying both the original forecast and this post-election analysis were compiled and analyzed by <strong>Muhammad Rakibul Islam (Rakib)</strong>. Raw dataset available under <strong>MIT License</strong>.</p>
+<div class="f-lbl">Sources</div>
+<p class="f-txt">Bangladesh Election Commission unofficial results gazette (Feb. 14, 2026, via BSS) &middot; Dhaka Tribune constituency-level results tracker (election.dhakatribune.com) &middot; Al Jazeera election results coverage &amp; analysis (Feb. 13&ndash;15, 2026) &middot; CNN Bangladesh election results reporting (Feb. 12&ndash;13) &middot; The Daily Star live results updates (Feb. 12&ndash;13) &middot; Wikipedia: 2026 Bangladeshi general election &amp; 2026 Bangladeshi constitutional referendum &middot; Eminence Associates for Social Development (EASD) seat projection survey (via Dhaka Tribune) &middot; Communication &amp; Research Foundation / Bangladesh Election and Public Opinion Studies (Jan. 2026 voter migration analysis) &middot; Bangladesh Youth Leadership Center (BYLC) youth survey (Oct.&ndash;Nov. 2025) &middot; David Bergman analysis of AL voter migration &middot; Zee News post-election Jamaat analysis (Feb. 13) &middot; DVB/Reuters "After Gen Z uprising" analysis (Feb. 13) &middot; The Researchers "Why Stability Won" analysis (Feb. 13) &middot; CBC News Gen Z voter analysis (Feb. 11) &middot; The Diplomat turnout reporting (Feb. 12) &middot; India TV live results (Feb. 12&ndash;13) &middot; MediaBangladesh.net full election analysis (Feb. 13) &middot; bdnews24.com constituency results (Feb. 13) &middot; US Center for the Study of Organized Hate (AI disinformation report) &middot; Transparency International Bangladesh (BNP political violence report) &middot; EU Election Observation Mission preliminary statements &middot; Sunday Guardian Live referendum results (Feb. 13). Pre-election forecast methodology: 7 national surveys (80,000+ total respondents) including EASD, CRF/BEPOS, BYLC, and party-commissioned polls; 30-year FPTP seat-conversion modeling; historical election data from the Registraduría / EC archives; structural adjustments for AL voter redistribution, rebel candidate effects, and undecided voter allocation.</p>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'});
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');
+// Result bars
+e.target.querySelectorAll('.res-bar').forEach((b,i)=>{setTimeout(()=>{b.style.width=b.dataset.w+'%'},i*150)});
+// Comparison bars
+e.target.querySelectorAll('.comp-pred').forEach((b,i)=>{setTimeout(()=>{b.style.width=b.dataset.w+'%'},i*200)});
+e.target.querySelectorAll('.comp-actual').forEach((b,i)=>{setTimeout(()=>{b.style.width=b.dataset.w+'%'},i*200+400)});
+// Waffle
+if(e.target.querySelector('.waffle')){document.querySelectorAll('.wc').forEach((c,i)=>{setTimeout(()=>c.classList.add('show'),i*12)})}
+}})},{threshold:.12});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+// Build waffle
+(function(){
+const g=document.getElementById('waffle');
+const seats=[
+{n:209,c:'var(--bnp)'},{n:69,c:'var(--jamaat)'},{n:8,c:'var(--ind)'},{n:6,c:'var(--ncp)'},{n:5,c:'#aaa'}
+];
+seats.forEach(s=>{for(let i=0;i<s.n;i++){const d=document.createElement('div');d.className='wc';d.style.background=s.c;g.appendChild(d)}});
+})();
+</script>
+</body>
+</html>
